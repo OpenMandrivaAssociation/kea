@@ -2,10 +2,10 @@
 %define devel %mklibname -d kea
 
 Name: kea
-Version: 2.3.2
-Release: 4
+Version: 3.2.0
+Release: 1
 Source0: https://gitlab.isc.org/isc-projects/kea/-/archive/Kea-%{version}/kea-Kea-%{version}.tar.bz2
-Patch0: kea-2.3.2-no-Lusrlib.patch
+Patch0: kea-3.2.0-no-Lusrlib.patch
 Summary: A DHCPv4 and DHCPv6 server
 URL: https://www.isc.org/kea/
 License: MPL-2.0
@@ -62,17 +62,6 @@ Development files for the KEA DHCP libraries
 
 %prep
 %autosetup -p1 -n kea-Kea-%{version}
-libtoolize --force
-autoheader
-aclocal -I m4macros
-automake -a
-autoconf
-%configure \
-	--enable-perfdhcp \
-	--enable-pgsql-ssl \
-	--enable-generate-parser \
-	--enable-shell \
-	--enable-generate-docs
 
 %build
 %make_build
