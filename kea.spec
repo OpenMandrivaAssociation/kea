@@ -80,6 +80,8 @@ Development files for the KEA DHCP libraries
 
 %files
 %dir %{_sysconfdir}/kea
+%dir %{_sysconfdir}/kea/radius
+%config(noreplace) %{_sysconfdir}/kea/radius/dictionary
 %config(noreplace) %{_sysconfdir}/kea/keactrl.conf
 %config(noreplace) %{_sysconfdir}/kea/kea-dhcp4.conf
 %config(noreplace) %{_sysconfdir}/kea/kea-dhcp6.conf
